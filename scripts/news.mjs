@@ -121,7 +121,7 @@ async function translateTitles(items) {
   const ask = llm();
   if (!todo.length || !ask) return;
   const { th } = await ask({
-    system: 'Translate Pokémon TCG Pocket news headlines to natural, short Thai. Keep Pokémon names, card names, set names and game names in English. Return one translation per input, in the same order.',
+    system: 'Translate Pokémon TCG Pocket news headlines to natural, short Thai. Keep Pokémon names, card names, set names and game names in English. Use the Thai gaming words the site uses (เมต้า, เด็ค, แพ็ค, เทรด, การ์ดโปรโม). Translate slang and idioms by meaning, not word by word ("hit us where it hurts", "losers", "milestone"). Return one translation per input, in the same order.',
     user: JSON.stringify(todo.map((i) => i.title)),
     schema: { type: 'object', properties: { th: { type: 'array', items: { type: 'string' } } }, required: ['th'], additionalProperties: false },
     maxTokens: 8000,
