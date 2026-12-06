@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 
 const TCGCSV = 'https://tcgcsv.com/tcgplayer';
 const CM = 'https://downloads.s3.cardmarket.com/productCatalog';
-const UA = { 'user-agent': 'pocket-th-prices/1.0 (+https://pokedex-th.slammer.work)' };
+const UA = { 'user-agent': 'pocket-th-prices/1.0 (+https://pocket-th.slammer.work)' };
 // tcgcsv's publishedOn is the release date ("2026-11-06T00:00:00") for most groups, but a bulk-republish timestamp
 // ("2026-10-26T20:00:06.0248517Z") for many old ones; only the former is a usable date.
 export const releaseDate = (g) => (/T00:00:00$/.test(g.publishedOn || '') ? g.publishedOn.slice(0, 10) : '');

@@ -86,7 +86,7 @@ async function api(path) {
   for (let attempt = 0; attempt < 4; attempt++) {
     await sleep(Math.max(0, last + GAP_MS - Date.now()));
     last = Date.now();
-    const res = await fetch(API + path, { headers: { accept: 'application/json', 'user-agent': 'pocket-th-meta/1.0 (+https://pokedex-th.slammer.work)' } });
+    const res = await fetch(API + path, { headers: { accept: 'application/json', 'user-agent': 'pocket-th-meta/1.0 (+https://pocket-th.slammer.work)' } });
     if (res.status === 429 || res.status >= 500) { await sleep(30000); continue; }
     if (!res.ok) throw new Error(`${res.status} ${path}`);
     return res.json();

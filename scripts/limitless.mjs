@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { pathToFileURL } from 'node:url';
 
 const BASE = 'https://pocket.limitlesstcg.com/cards';
-const UA = { 'user-agent': 'pocket-th/1.0 (+https://pokedex-th.slammer.work)' };
+const UA = { 'user-agent': 'pocket-th/1.0 (+https://pocket-th.slammer.work)' };
 
 const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const clean = (s) => decode(s.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();

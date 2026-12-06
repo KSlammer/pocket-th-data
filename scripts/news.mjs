@@ -60,7 +60,7 @@ export function merge(old, fresh, now = Date.now()) {
 }
 
 // ---------- pictures: each article's own cover image (og:image) ----------
-const UA = { 'user-agent': 'Mozilla/5.0 (compatible; pocket-th-news/1.0; +https://pokedex-th.slammer.work)' };
+const UA = { 'user-agent': 'Mozilla/5.0 (compatible; pocket-th-news/1.0; +https://pocket-th.slammer.work)' };
 const get = (url, init = {}) => fetch(url, { ...init, headers: { ...UA, ...init.headers }, signal: AbortSignal.timeout(10000) });
 
 // Google News links are redirects behind a script; resolve them the way the open-source googlenewsdecoder does.
@@ -136,7 +136,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const fresh = [];
   for (const src of SOURCES) {
     try {
-      const res = await fetch(src.url, { headers: { 'user-agent': 'pocket-th-news/1.0 (+https://pokedex-th.slammer.work)' } });
+      const res = await fetch(src.url, { headers: { 'user-agent': 'pocket-th-news/1.0 (+https://pocket-th.slammer.work)' } });
       if (!res.ok) throw new Error(res.status);
       const items = parse(await res.text(), src);
       console.log(`${items.length} from ${src.url}`);

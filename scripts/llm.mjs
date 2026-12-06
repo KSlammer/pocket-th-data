@@ -34,7 +34,7 @@ async function openrouter({ system, user, schema, maxTokens }) {
       headers: {
         authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
         'content-type': 'application/json',
-        'http-referer': 'https://pokedex-th.slammer.work',
+        'http-referer': 'https://pocket-th.slammer.work',
         'x-title': 'Pocket TH',
       },
       body: JSON.stringify({
