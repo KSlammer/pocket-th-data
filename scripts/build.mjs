@@ -40,17 +40,21 @@ function name(s) {
   return { en: s, th: th.names[s] || null, ai: ai.names.has(s) };
 }
 
+// Typos in the package's card names (b4-019 lacks a space); applied to names and evolves_from.
+const NAME_FIX = { 'Teal MaskOgerpon': 'Teal Mask Ogerpon' };
+const fixName = (s) => NAME_FIX[s] ?? s;
+
 const IMG = 'https://raw.githubusercontent.com/PocketDecks/pokemon-tcg-pocket-cards/refs/heads/main/images/webp/cards';
 const cards = src.map((c) => ({
   id: c.id,
   nr: c.deckBuilderNr, // game entity id / 10 — what deck codes store
-  name: c.name,
+  name: fixName(c.name),
   set: c.set_code,
   pack: c.pack,
   type: c.type === 'Trainer' ? 'trainer' : 'pokemon',
   sub: c.subtype,
   stage: c.stage,
-  from: c.evolves_from,
+  from: c.evolves_from && fixName(c.evolves_from),
   rarity: c.rarity,
   hp: c.health,
   retreat: c.retreat,
