@@ -114,6 +114,19 @@ async function addPictures(items, max = 30) {
   }));
   console.log(`pictures: ${found}/${todo.length} found`);
 }
+// A host that sends Cross-Origin-Resource-Policy: same-origin/same-site won't let the site show its image
+// (the browser blocks it and logs an error), so such images are dropped and the page shows the source tile instead.
+export const embeddable = (headers) => !/same-(origin|site)/i.test(headers.get('cross-origin-resource-policy') || '');
+// Checks only images not already in the previous news.json (those were checked when they were new).
+export async function dropBlocked(items, known = new Set()) {
+  const todo = items.filter((i) => i.img && !known.has(i.img));
+  await Promise.all(todo.map(async (i) => {
+    try {
+      const res = await get(i.img, { method: 'HEAD' });
+      if (!embeddable(res.headers)) { console.log(`image blocks embedding, dropped: ${i.img}`); i.img = ''; }
+    } catch {} // unreachable now ≠ blocked; keep it and let the page's fallback handle it
+  }));
+}
 
 const isThai = (s) => /[฀-๿]/.test(s);
 async function translateTitles(items) {
@@ -147,6 +160,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   const items = merge(old, fresh);
   await addPictures(items);
+  await dropBlocked(items, new Set(old.map((o) => o.img)));
   try { await translateTitles(items); } catch (e) { console.warn(`Title translation failed: ${e.message}`); }
   writeFileSync('data/news.json', JSON.stringify({ items }, (k, v) => (v === undefined ? undefined : v), 1));
   console.log(`${items.length} items`);

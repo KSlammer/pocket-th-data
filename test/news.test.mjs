@@ -1,6 +1,6 @@
 // Feed parsing (Google News RSS + Reddit Atom), official detection, and merge/dedupe.
 import assert from 'node:assert/strict';
-import { parse, merge, ogImage } from '../scripts/news.mjs';
+import { parse, merge, ogImage, embeddable } from '../scripts/news.mjs';
 
 const rss = `<rss><channel><item><title>TCG Pocket: Dual Fusion arrives Oct 29 &amp; more - Pokemon.com</title>
 <link>https://news.google.com/rss/articles/abc</link><pubDate>Thu, 23 Oct 2026 01:00:00 GMT</pubDate>
@@ -27,4 +27,8 @@ assert.equal(m[2].th, 'เด็ค Mewtwo ที่ดีที่สุด'); 
 assert.equal(ogImage('<head><meta content="/img/a.jpg?x=1&amp;y=2" property="og:image"></head>', 'https://site.test/news/1'), 'https://site.test/img/a.jpg?x=1&y=2');
 assert.equal(ogImage('<meta name="twitter:image" content="http://insecure.test/a.jpg">', 'https://s.test/'), null);
 assert.equal(ogImage('<meta property="og:title" content="x">', 'https://s.test/'), null);
+assert.equal(embeddable(new Headers({ 'cross-origin-resource-policy': 'same-origin' })), false);
+assert.equal(embeddable(new Headers({ 'cross-origin-resource-policy': 'same-site' })), false);
+assert.equal(embeddable(new Headers({ 'cross-origin-resource-policy': 'cross-origin' })), true);
+assert.equal(embeddable(new Headers()), true);
 console.log('news ok');
