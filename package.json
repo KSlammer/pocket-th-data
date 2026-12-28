@@ -14,7 +14,7 @@
     "review": "node scripts/review.mjs"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.2.0",
+    "@anthropic-ai/sdk": "^1.23.0",
     "pokemon-tcg-pocket-cards": "5.7.0"
   }
 }
