@@ -1,10 +1,14 @@
 # Opens pull requests only; nothing reaches main without a merge.
+# cooldown: a release must be 7 days old first, since hijacked packages are usually caught within days.
+# Security updates are not delayed by it.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       minor-and-patch:
         update-types: [minor, patch]
@@ -12,6 +16,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       minor-and-patch:
         update-types: [minor, patch]
