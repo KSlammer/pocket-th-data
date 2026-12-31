@@ -34,7 +34,10 @@
   "Dragon Darts",
   "Mach Draw",
   "Whap Down",
-  "Sea Guardian’s Storm"
+  "Sea Guardian’s Storm",
+  "Noxious Acid",
+  "Flare Shot",
+  "Follow the Scent"
  ],
  "text": [
   "Once during your turn, you may use this Ability. Do {n} damage to each of your opponent's Pokémon that has damage on it.",
@@ -56,6 +59,8 @@
   "Put {n} random Basic [L] Pokémon from your deck into your hand.",
   "Flip a coin. If heads, during this turn, attacks used by your Liepard or Bisharp do +{n} damage to your opponent's Active Pokémon.",
   "During your opponent's next turn, all of your Basic Pokémon take −{n} damage from attacks from your opponent's Pokémon.",
-  "Prevent all damage done to Benched Pokémon (both yours and your opponent's) by the opponent's attacks and Abilities."
+  "Prevent all damage done to Benched Pokémon (both yours and your opponent's) by the opponent's attacks and Abilities.",
+  "Flip a coin. If heads, put a random card from your discard pile into your hand.",
+  "During this turn, attacks used by your Bouffalant and Volcarona cost {n} less [C] Energy."
  ]
 }

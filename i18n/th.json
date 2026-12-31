@@ -1359,7 +1359,10 @@
   "Dragon Darts": "ลูกดอกมังกร",
   "Mach Draw": "จั่วความเร็วมัค",
   "Whap Down": "ฟาดลง",
-  "Sea Guardian’s Storm": "พายุผู้พิทักษ์ทะเล"
+  "Sea Guardian’s Storm": "พายุผู้พิทักษ์ทะเล",
+  "Noxious Acid": "กรดพิษ",
+  "Flare Shot": "ยิงเปลวเพลิง",
+  "Follow the Scent": "ตามกลิ่น"
  },
  "text": {
   "A card from among both player's hands is chosen at random, revealed to the other player, and shuffled into its owner's deck.": "สุ่มเลือกการ์ด 1 ใบจากมือของผู้เล่นทั้งสองฝ่าย เปิดให้อีกฝ่ายดู แล้วสับกลับเข้าสำรับของเจ้าของการ์ด",
@@ -2132,6 +2135,8 @@
   "Put {n} random Basic [L] Pokémon from your deck into your hand.": "สุ่มโปเกมอน [L] ขั้นพื้นฐาน {n} ใบจากสำรับของเราขึ้นมือ",
   "Flip a coin. If heads, during this turn, attacks used by your Liepard or Bisharp do +{n} damage to your opponent's Active Pokémon.": "ทอยเหรียญ 1 ครั้ง ถ้าออกหัว ในเทิร์นนี้ ท่าโจมตีของ Liepard หรือ Bisharp ของเราสร้างความเสียหายให้โปเกมอนตัวต่อสู้ของคู่ต่อสู้เพิ่มขึ้น +{n}",
   "During your opponent's next turn, all of your Basic Pokémon take −{n} damage from attacks from your opponent's Pokémon.": "ในเทิร์นถัดไปของคู่ต่อสู้ โปเกมอนขั้นพื้นฐานของเราทุกตัวได้รับความเสียหายจากท่าโจมตีของโปเกมอนของคู่ต่อสู้ลดลง {n}",
-  "Prevent all damage done to Benched Pokémon (both yours and your opponent's) by the opponent's attacks and Abilities.": "ป้องกันความเสียหายทั้งหมดที่โปเกมอนบนเบนช์ (ทั้งของเราและของคู่ต่อสู้) ได้รับจากท่าโจมตีและความสามารถของคู่ต่อสู้"
+  "Prevent all damage done to Benched Pokémon (both yours and your opponent's) by the opponent's attacks and Abilities.": "ป้องกันความเสียหายทั้งหมดที่โปเกมอนบนเบนช์ (ทั้งของเราและของคู่ต่อสู้) ได้รับจากท่าโจมตีและความสามารถของคู่ต่อสู้",
+  "Flip a coin. If heads, put a random card from your discard pile into your hand.": "ทอยเหรียญ 1 ครั้ง ถ้าออกหัว สุ่มการ์ด 1 ใบจากกองทิ้งขึ้นมือ",
+  "During this turn, attacks used by your Bouffalant and Volcarona cost {n} less [C] Energy.": "ในเทิร์นนี้ ท่าโจมตีของ Bouffalant และ Volcarona ของเราใช้พลังงาน [C] ลดลง {n}"
  }
 }
