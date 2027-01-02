@@ -41,9 +41,26 @@ export function parse(xml, src) {
   }).filter((i) => i.title && /^https:\/\//.test(i.link) && i.date);
 }
 
-// Search feeds also catch forum threads and general Pokémon news; keep headlines about the game itself.
+// Search feeds also catch forum threads, general Pokémon news and anything "pocket-sized"; keep headlines about the game itself.
 // Reddit posts are already from the game's subreddit.
-const relevant = (i) => i.kind === 'community' || /pocket|ptcgp/i.test(i.title);
+// 1) The headline names the game: TCG Pocket, PTCGP, Trading Card Game Pocket, Pokémon Pocket.
+const NAMED = /(?:tcgp?|card game|pok[eé]mon)[\s:-]*pocket(?![a-z]|[\s-]*(?:monster|size))|ptcgp/i;
+// 2) Or it calls the game just "Pocket" (PokeBeach does), next to a set name, an "… ex" card, or as 'to/for/in "Pocket"' with a card word.
+//    Other things are called Pocket too (Analogue Pocket, Pocket Gamer, pocket-sized), so the bare word is never enough.
+const POCKET = `(?<![A-Za-z\\d-])(?:Pocket|POCKET)(?![A-Za-z\\d-]|\\s+(?:Monster|Gamer|Tactics))`;
+const SHORT = new RegExp(POCKET), SHORT_AS_NAME = new RegExp(`\\b(?:[Ii]n|[Ii]nto|[Tt]o|[Ff]or|[Ff]rom|[Oo]n)\\s+["'“‘\\[]?${POCKET}`);
+const CARD_WORD = /\b(?:cards?|decks?|packs?|boosters?|sets?|expansions?|promos?)\b|การ์ด|เด็ค|แพ็ค/i, EX_CARD = /\p{Lu}[\p{L}'’-]+ ex\b/u;
+// Set names come from the card data built just before the news step, so a new set is known at once.
+const readJson = (f) => { try { return JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')); } catch { return null; } };
+const SET_NAMES = [...(readJson('data/cards.json')?.sets ?? []), ...(readJson('upcoming.json') ?? [])]
+  .filter((s) => s.name && !/^promo/i.test(s.name)).map((s) => s.name.toLowerCase());
+export function relevant({ title, kind }) {
+  if (kind === 'community') return true;
+  const t = title.normalize('NFC');
+  if (NAMED.test(t)) return true;
+  if (!SHORT.test(t)) return false;
+  return EX_CARD.test(t) || SET_NAMES.some((n) => t.toLowerCase().includes(n)) || (SHORT_AS_NAME.test(t) && CARD_WORD.test(t));
+}
 const norm = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 // Newest first, one entry per link and per headline, only the last DAYS days.
 export function merge(old, fresh, now = Date.now()) {
@@ -159,6 +176,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
   }
   const items = merge(old, fresh);
+  // Shown in the run log, so a real headline dropped by mistake can be spotted.
+  for (const t of new Set([...fresh, ...old].filter((i) => /pocket/i.test(i.title) && !relevant(i)).map((i) => i.title))) console.log(`off-topic, dropped: ${t}`);
   await addPictures(items);
   await dropBlocked(items, new Set(old.map((o) => o.img)));
   try { await translateTitles(items); } catch (e) { console.warn(`Title translation failed: ${e.message}`); }

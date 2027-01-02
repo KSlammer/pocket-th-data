@@ -22,7 +22,7 @@ Public (AGPL) repo that builds everything the Pocket TH site shows except the si
 | `translate.mjs` | Machine-translates whatever is in `missing.json` in batches with glossary examples. Every key it writes is added to `auto.json` (the site shows an "AI" badge). | `scripts/llm.mjs` |
 | `llm.mjs` | One JSON-returning chat call. `OPENROUTER_API_KEY` uses free models picked at run time (pin with var `OPENROUTER_MODEL="a,b"`; about 50 req/day). `ANTHROPIC_API_KEY` uses Claude (paid). Neither → returns null and callers skip. | |
 | `review.mjs` | Report only: AI entries awaiting review, plus glossary / energy-mark / `{n}` / English-name checks over all text | `npm run review` |
-| `news.mjs` | Headlines from Google News RSS (EN + TH) and r/PTCGP. Resolves Google redirect links, takes the article's `og:image`, translates titles to Thai, keeps 80 items / 30 days. | → `data/news.json` |
+| `news.mjs` | Headlines from Google News RSS (EN + TH) and r/PTCGP. Resolves Google redirect links, takes the article's `og:image`, translates titles to Thai, keeps 80 items / 30 days. `relevant()` keeps only headlines about the game: "Pocket" alone is not enough, and what it drops is printed in the run log. | → `data/news.json` |
 | `meta.mjs` | Limitless TCG API (game POCKET). Covers 14 days, events with ≥32 players, current format only. Per-event summaries are cached in `meta-cache.json`. One request every 6.5 s, at most 20 new events per run. | → `data/meta.json` |
 | `prices.mjs` | All EN/JP sets from tcgcsv (TCGplayer cat 3/85), Cardmarket sealed (EUR), FX from frankfurter, Thai set names from TCGdex, the TCG Thailand market (3 passes plus yesterday's fallback), and eBay graded data when keys are set | → `out/prices/**` → `prices` branch |
 | `graded.mjs` | eBay Browse API asking prices for PSA/BGS/CGC/TAG/SGC, parsed from listing titles. Needs `EBAY_CLIENT_ID`/`EBAY_CLIENT_SECRET`; skipped without them (**never run live yet**). | called by prices.mjs |
@@ -83,7 +83,7 @@ House style already used across reviewed text:
 |---|---|
 | `build --check` | Untranslated text, `{n}` mismatch |
 | `translate` | Fake-client run: valid answers kept, a dropped `{n}` retried then reported; glossary examples |
-| `news` | RSS/Atom parsing, official detection, merge/dedupe, og:image |
+| `news` | RSS/Atom parsing, official detection, on-topic filter (real headlines both ways), merge/dedupe, og:image |
 | `meta` | Event summary, cross-event combine |
 | `prices` | Card vs sealed split, name norm, set codes, release dates, Nuxt payload, Thai sealed detection |
 | `limitless` | Card page parser |
